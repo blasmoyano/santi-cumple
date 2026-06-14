@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡El Cumple de Santi! - Invitación Granja de Zenón</title>
+    <meta name="description" content="Acompáñanos a celebrar el segundo cumpleaños de Santi en la granja con el Lorito Pepe.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Password Lock Screen Overlay -->
+    <div id="lock-screen" class="lock-screen-overlay">
+        <div class="lock-card">
+            <div class="lock-icon-container">
+                <img src="assets/lorito_pepe.png" alt="Lorito Pepe" class="lock-pepe-img">
+            </div>
+            <h2>¡Hola! 🦜</h2>
+            <p>Ingresa la clave secreta para ver la invitación de Santi:</p>
+            <div class="password-input-wrapper">
+                <input type="text" id="lock-input" placeholder="Escribe la clave aquí..." autocomplete="off" autofocus>
+                <div class="password-error" id="lock-error">¡Clave incorrecta! Inténtalo de nuevo 🦜</div>
+            </div>
+            <button id="lock-submit" class="submit-btn">Ingresar 🔑</button>
+        </div>
+    </div>
+
+    <!-- Fall Animation Container -->
+    <div id="leaves-container" class="leaves-container"></div>
+
+    <!-- Main Invitation Card Container -->
+    <main class="invitation-container">
+        
+        <!-- Header / Hero Section -->
+        <header class="hero-section">
+            <div class="cloud-bg"></div>
+            <div class="sun-decoration" id="sun-element">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="20" fill="var(--color-yellow)" />
+                    <g stroke="var(--color-yellow)" stroke-width="6" stroke-linecap="round">
+                        <line x1="50" y1="15" x2="50" y2="5" />
+                        <line x1="50" y1="85" x2="50" y2="95" />
+                        <line x1="15" y1="50" x2="5" y2="50" />
+                        <line x1="85" y1="50" x2="95" y2="50" />
+                        <line x1="25" y1="25" x2="18" y2="18" />
+                        <line x1="75" y1="75" x2="82" y2="82" />
+                        <line x1="25" y1="75" x2="18" y2="82" />
+                        <line x1="75" y1="25" x2="82" y2="18" />
+                    </g>
+                </svg>
+            </div>
+            
+            <div class="hero-content">
+                <div class="badge">¡ESTÁS INVITADO!</div>
+                <h1 class="main-title">
+                    <span class="title-sub">La Granja de</span>
+                    <span class="title-name">SANTI</span>
+                </h1>
+                <div class="age-badge">
+                    <span class="age-number">2</span>
+                    <span class="age-text">AÑOS</span>
+                </div>
+            </div>
+            
+            <!-- Lorito Pepe Floating Hero Frame -->
+            <div class="pepe-frame-container">
+                <div class="pepe-frame">
+                    <img src="assets/lorito_pepe.png" alt="Lorito Pepe de la Granja de Zenón" class="pepe-image" id="pepe-interactive">
+                    <div class="speech-bubble" id="speech-bubble">
+                        ¡Hola! Da clic en mí para cantar 🎶
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Wooden Divider & Transition -->
+        <div class="wooden-fence-divider">
+            <div class="post"></div>
+            <div class="rail"></div>
+            <div class="post"></div>
+            <div class="rail"></div>
+            <div class="post"></div>
+        </div>
+
+        <!-- Section: Countdown -->
+        <section class="countdown-section">
+            <h2 class="section-title">¿Cuánto falta para la fiesta?</h2>
+            <div class="countdown-container" id="countdown-timer">
+                <div class="countdown-item">
+                    <div class="countdown-box" id="days-box">00</div>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-box" id="hours-box">00</div>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-box" id="minutes-box">00</div>
+                    <span class="countdown-label">Min</span>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-box" id="seconds-box">00</div>
+                    <span class="countdown-label">Seg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Event Details -->
+        <section class="details-section">
+            <div class="grass-bg"></div>
+            
+            <div class="details-grid">
+                <!-- Date & Time Card -->
+                <div class="detail-card card-yellow" id="card-when">
+                    <div class="card-icon">
+                        <!-- Calendar Icon SVG -->
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>¿Cuándo?</h3>
+                    <p class="detail-note">Mi cumple es el 4 de Septiembre, pero lo festejamos el:</p>
+                    <p class="detail-primary">Domingo 6 de Septiembre</p>
+                    <p class="detail-secondary">A las 12:00 hs</p>
+                    <button class="calendar-btn" id="add-to-calendar">
+                        Agregar al Calendario
+                    </button>
+                </div>
+
+                <!-- Location Card -->
+                <div class="detail-card card-green" id="card-where">
+                    <div class="card-icon">
+                        <!-- Map Pin Icon SVG -->
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3>¿Dónde?</h3>
+                    <p class="detail-primary">De las Boleadoras 3058</p>
+                    <p class="detail-secondary">Ituzaingó</p>
+                    <a href="https://maps.google.com/?q=De+las+Boleadoras+3058,+Ituzaingó" target="_blank" rel="noopener noreferrer" class="maps-btn" id="btn-maps">
+                        Ver Ubicación
+                    </a>
+                </div>
+
+                <!-- Dress Code Card -->
+                <div class="detail-card card-blue" id="card-dresscode">
+                    <div class="card-icon">
+                        <!-- Outfit Icon SVG -->
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.85 5.68a2 2 0 0 0 2 1.7h13.74a2 2 0 0 0 2-1.7l.85-5.68a2 2 0 0 0-1.34-2.23z"></path>
+                            <path d="M12 8.5V22"></path>
+                            <path d="M4.3 12.9L3 22h18l-1.3-9.1"></path>
+                        </svg>
+                    </div>
+                    <h3>Vestimenta</h3>
+                    <p class="detail-primary">Cómoda / Campestre</p>
+                    <p class="detail-secondary">¡Trae tu sombrero de paja o tu camisa a cuadros si te animas!</p>
+                </div>
+
+                <!-- Mate Card -->
+                <div class="detail-card card-yellow" id="card-mate">
+                    <div class="card-icon">
+                        <!-- Mate Cup Icon SVG -->
+                        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 10c0 5 3 8 6 8s6-3 6-8c0-2-1.5-3-6-3s-6 1-6 3z" />
+                            <path d="M6 7c3 0 9 0 12 0" />
+                            <line x1="12" y1="7" x2="16" y2="2" />
+                            <path d="M8 8.5c1 .5 2 .5 3 0" />
+                        </svg>
+                    </div>
+                    <h3>El Mate</h3>
+                    <p class="detail-primary">Traer equipo de mate</p>
+                    <p class="detail-secondary">¡El agua caliente y las cosas ricas dulces corren por nuestra cuenta! 🥐🍩</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <div class="footer-cloud-divider"></div>
+            <div class="footer-content">
+                <p>¡Te esperamos para cantar y bailar las canciones de la granja!</p>
+                <div class="footer-san-lorenzo-logo">
+                    <img src="assets/san_lorenzo.svg" alt="Escudo de San Lorenzo" class="san-lorenzo-logo-img">
+                </div>
+                <p class="signature">Hecho con ❤️ para Santi</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Custom scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
