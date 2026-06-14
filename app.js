@@ -2,7 +2,6 @@
 // CONFIGURATION & SETUP
 // ==========================================================================
 const PARTY_DATE = new Date("2026-09-06T12:00:00-03:00"); // GMT-3 Argentina/Uruguay
-const WHATSAPP_PHONE = "5491123456789"; // Example number, user can replace
 
 // ==========================================================================
 // COUNTDOWN TIMER
@@ -287,24 +286,15 @@ const lockInput = document.getElementById("lock-input");
 const lockSubmit = document.getElementById("lock-submit");
 const lockError = document.getElementById("lock-error");
 
-// In-memory fallback for environments where localStorage is blocked (e.g. file:// in some browsers)
+// In-memory state so the password is always requested on page load/reload
 let sessionUnlocked = false;
 
 function isPageUnlocked() {
-    try {
-        return localStorage.getItem("santi_invite_unlocked") === "true";
-    } catch (e) {
-        console.warn("localStorage block detected, falling back to session memory.", e);
-        return sessionUnlocked;
-    }
+    return sessionUnlocked;
 }
 
 function setPageUnlocked(unlocked) {
-    try {
-        localStorage.setItem("santi_invite_unlocked", unlocked ? "true" : "false");
-    } catch (e) {
-        sessionUnlocked = unlocked;
-    }
+    sessionUnlocked = unlocked;
 }
 
 function checkUnlock() {
